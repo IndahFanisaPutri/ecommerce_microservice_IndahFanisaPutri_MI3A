@@ -1,7 +1,9 @@
 const express = require('express');
+const cors = require('cors'); // <-- Ditambahkan
 const { pool, initDb } = require('./db');
 
 const app = express();
+app.use(cors()); // <-- Ditambahkan
 app.use(express.json());
 const PORT = process.env.PORT || 3000;
 const PRODUCT_URL = process.env.PRODUCT_SERVICE_URL || 'http://localhost:8000';
